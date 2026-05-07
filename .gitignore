@@ -1,0 +1,21 @@
+# --- secrets / credentials ---
+.auth/
+.dev.vars
+.env
+.env.local
+*.secret
+config.py
+
+# --- generated content (must NEVER end up in the public repo) ---
+output/
+
+# --- saved source HTMLs (also content, never commit) ---
+saved_html/
+
+# --- node / wrangler / python ---
+node_modules/
+.wrangler/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

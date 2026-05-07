@@ -1,0 +1,19 @@
+# Cloudflare Worker config. NO secrets here — those go via `wrangler secret put`.
+name = "fk"
+main = "src/index.js"
+compatibility_date = "2024-09-01"
+workers_dev = false
+
+# Custom domain. Requires `kiranic.com` zone on this Cloudflare account.
+routes = [
+  { pattern = "french.kiranic.com", custom_domain = true }
+]
+
+# R2 bucket binding. Bucket holds: index.html, audio/*, Books/*
+[[r2_buckets]]
+binding = "CONTENT"
+bucket_name = "learnfrench-content"
+
+# Set these via `wrangler secret put` (do NOT add values here):
+#   PASSWORD_HASH   sha256 hex of password
+#   COOKIE_SECRET   long random string
